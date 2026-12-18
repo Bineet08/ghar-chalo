@@ -1,0 +1,33 @@
+Transform: AWS::Serverless-2016-10-31
+Resources:
+  RideApi:
+    Type: AWS::Serverless::Function
+    Metadata:
+      BuildMethod: makefile
+    Properties:
+      Runtime: python3.12
+      CodeUri: .
+      Handler: backend.api.handler
+      Timeout: 30
+      Events:
+        Create:
+          Type: Api
+          Properties: {Path: /requests, Method: post}
+        List:
+          Type: Api
+          Properties: {Path: /requests, Method: get}
+        Cancel:
+          Type: Api
+          Properties: {Path: '/requests/{id}', Method: delete}
+        Solve:
+          Type: Api
+          Properties: {Path: /solve, Method: post}
+        Delay:
+          Type: Api
+          Properties: {Path: /delay, Method: post}
+        Plan:
+          Type: Api
+          Properties: {Path: /plan, Method: get}
+        Preflight:
+          Type: Api
+          Properties: {Path: '/{proxy+}', Method: options}

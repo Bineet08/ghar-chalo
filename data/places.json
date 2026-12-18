@@ -1,0 +1,202 @@
+[
+  {
+    "id": "s01",
+    "name": "Aarav Sharma",
+    "pickup_gate": "Lanka Gate",
+    "destination": "Varanasi Cantt",
+    "earliest_departure": "03:30",
+    "latest_departure": "04:15",
+    "gender_pref": "any",
+    "luggage_count": 1
+  },
+  {
+    "id": "s02",
+    "name": "Rohan Verma",
+    "pickup_gate": "Hostel Circle",
+    "destination": "Varanasi Cantt",
+    "earliest_departure": "03:35",
+    "latest_departure": "04:20",
+    "gender_pref": "any",
+    "luggage_count": 2
+  },
+  {
+    "id": "s03",
+    "name": "Kabir Singh",
+    "pickup_gate": "Hyderabad Gate",
+    "destination": "Varanasi Cantt",
+    "earliest_departure": "03:40",
+    "latest_departure": "04:25",
+    "gender_pref": "any",
+    "luggage_count": 1
+  },
+  {
+    "id": "s04",
+    "name": "Vikram Patel",
+    "pickup_gate": "Lanka Gate",
+    "destination": "Varanasi Cantt",
+    "earliest_departure": "03:30",
+    "latest_departure": "04:10",
+    "gender_pref": "any",
+    "luggage_count": 1
+  },
+  {
+    "id": "s05",
+    "name": "Dev Mishra",
+    "pickup_gate": "Lanka Gate",
+    "destination": "Varanasi Cantt",
+    "earliest_departure": "04:45",
+    "latest_departure": "05:30",
+    "gender_pref": "any",
+    "luggage_count": 2
+  },
+  {
+    "id": "s06",
+    "name": "Ishaan Tiwari",
+    "pickup_gate": "Hostel Circle",
+    "destination": "Varanasi Cantt",
+    "earliest_departure": "04:50",
+    "latest_departure": "05:35",
+    "gender_pref": "any",
+    "luggage_count": 1
+  },
+  {
+    "id": "s07",
+    "name": "Arjun Yadav",
+    "pickup_gate": "Hyderabad Gate",
+    "destination": "Varanasi Cantt",
+    "earliest_departure": "04:55",
+    "latest_departure": "05:40",
+    "gender_pref": "any",
+    "luggage_count": 1
+  },
+  {
+    "id": "s08",
+    "name": "Ananya Gupta",
+    "pickup_gate": "Hostel Circle",
+    "destination": "Varanasi Cantt",
+    "earliest_departure": "03:45",
+    "latest_departure": "04:30",
+    "gender_pref": "women_only",
+    "luggage_count": 2
+  },
+  {
+    "id": "s09",
+    "name": "Priya Nair",
+    "pickup_gate": "Lanka Gate",
+    "destination": "Varanasi Cantt",
+    "earliest_departure": "03:40",
+    "latest_departure": "04:25",
+    "gender_pref": "women_only",
+    "luggage_count": 1
+  },
+  {
+    "id": "s10",
+    "name": "Meera Joshi",
+    "pickup_gate": "Hostel Circle",
+    "destination": "Varanasi Cantt",
+    "earliest_departure": "03:50",
+    "latest_departure": "04:35",
+    "gender_pref": "women_only",
+    "luggage_count": 2
+  },
+  {
+    "id": "s11",
+    "name": "Sneha Kulkarni",
+    "pickup_gate": "Lanka Gate",
+    "destination": "Varanasi Cantt",
+    "earliest_departure": "03:45",
+    "latest_departure": "04:20",
+    "gender_pref": "women_only",
+    "luggage_count": 1
+  },
+  {
+    "id": "s12",
+    "name": "Aditya Rao",
+    "pickup_gate": "Lanka Gate",
+    "destination": "Banaras Station",
+    "earliest_departure": "06:00",
+    "latest_departure": "06:45",
+    "gender_pref": "any",
+    "luggage_count": 2
+  },
+  {
+    "id": "s13",
+    "name": "Siddharth Roy",
+    "pickup_gate": "Hostel Circle",
+    "destination": "Banaras Station",
+    "earliest_departure": "06:10",
+    "latest_departure": "06:50",
+    "gender_pref": "any",
+    "luggage_count": 2
+  },
+  {
+    "id": "s14",
+    "name": "Manish Kumar",
+    "pickup_gate": "Hyderabad Gate",
+    "destination": "Banaras Station",
+    "earliest_departure": "06:15",
+    "latest_departure": "07:00",
+    "gender_pref": "any",
+    "luggage_count": 2
+  },
+  {
+    "id": "s15",
+    "name": "Pranav Mehta",
+    "pickup_gate": "Lanka Gate",
+    "destination": "Banaras Station",
+    "earliest_departure": "06:15",
+    "latest_departure": "07:05",
+    "gender_pref": "any",
+    "luggage_count": 2
+  },
+  {
+    "id": "s16",
+    "name": "Nikhil Jain",
+    "pickup_gate": "Hostel Circle",
+    "destination": "Banaras Station",
+    "earliest_departure": "06:25",
+    "latest_departure": "07:15",
+    "gender_pref": "any",
+    "luggage_count": 1
+  },
+  {
+    "id": "s17",
+    "name": "Riya Bansal",
+    "pickup_gate": "Lanka Gate",
+    "destination": "Babatpur Airport",
+    "earliest_departure": "07:30",
+    "latest_departure": "08:15",
+    "gender_pref": "women_only",
+    "luggage_count": 2
+  },
+  {
+    "id": "s18",
+    "name": "Kavya Iyer",
+    "pickup_gate": "Hyderabad Gate",
+    "destination": "Babatpur Airport",
+    "earliest_departure": "07:40",
+    "latest_departure": "08:25",
+    "gender_pref": "women_only",
+    "luggage_count": 2
+  },
+  {
+    "id": "s19",
+    "name": "Harsh Agarwal",
+    "pickup_gate": "Hostel Circle",
+    "destination": "Babatpur Airport",
+    "earliest_departure": "07:35",
+    "latest_departure": "08:20",
+    "gender_pref": "any",
+    "luggage_count": 3
+  },
+  {
+    "id": "s20",
+    "name": "Varun Desai",
+    "pickup_gate": "Lanka Gate",
+    "destination": "Babatpur Airport",
+    "earliest_departure": "07:45",
+    "latest_departure": "08:30",
+    "gender_pref": "any",
+    "luggage_count": 2
+  }
+]
