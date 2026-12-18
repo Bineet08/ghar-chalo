@@ -4,6 +4,7 @@ import json
 import os
 import re
 
+from . import optional
 from .storage import Conflict, DynamoStore, State
 
 from solver import resolve, solve
@@ -82,6 +83,11 @@ def _dispatch(event, state):
     data = _body(event)
     rows = list(requests.values())
     if route == ("POST", "/requests"):
+        if "draft" in data:
+            if (set(data) != {"draft", "confirmed"} or data["confirmed"] is not True
+                    or not isinstance(data["draft"], dict)):
+                raise ValueError("Review and confirm the draft first")
+            data = data["draft"]
         _validate(data, requests)
         if plan is not None:
             state.plan = plan = resolve(plan, rows, dict(type="add", request=data), PLACES)
@@ -128,6 +134,8 @@ def _dispatch(event, state):
 def _run(event):
     if event["httpMethod"] == "OPTIONS":
         return 200, {}
+    if (event["httpMethod"], event["resource"]) == ("POST", "/parse"):
+        return optional.parse(_body(event), PICKUPS, DESTINATIONS)
     store = _store()
     if store is None:
         return _dispatch(event, local)
@@ -138,6 +146,8 @@ def _run(event):
             status, result = _dispatch(event, state)
             if status < 300 and event["httpMethod"] != "GET":
                 store.save(state, state.changed_id, state.plan is not previous)
+                if state.plan is not previous:
+                    optional.notify(previous, state.plan)
             return status, result
         except Conflict:
             continue

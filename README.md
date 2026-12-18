@@ -117,3 +117,27 @@ aws cloudformation describe-stacks --stack-name ghar-chalo --region ap-south-1 \
 ```
 
 Check that `SiteUrl`, `ApiUrl` and `HostingId` are present. On a fresh deployment, repeat the two-rider example, reload the site and open **Cab plan**. The updated plan should still be visible. On a shared deployment, existing requests can change the grouping and fares.
+
+## Optional API features
+
+### Bedrock ride drafts
+
+Send `POST /parse` a JSON body such as `{"text":"5 AM train, I can leave between 3:30 and 4:15"}`. The expected response is `{"draft":{"earliest":210,"latest":255},"confirmed":false}`. The times are minutes after midnight. Parsing does not store a request or change a plan.
+
+Review the draft, correct any mistakes and fill in every missing [request field](SPEC.md#4-data-model), including a new unique ID. Submit the completed envelope to `POST /requests` with `confirmed` set to the boolean `true`. The API validates the fields again. The existing manual form still submits ordinary requests directly.
+
+The parser uses the Amazon Nova Micro APAC inference profile from Mumbai. Requests may be processed in other APAC regions. Use synthetic text. The public endpoint can incur model charges.
+
+### SNS cab updates
+
+An operator can subscribe a consenting rider's email to their request ID. Replace the example address and ID before running this command. Use a new ID for every ride and always include the filter.
+
+```sh
+topic=$(aws cloudformation describe-stacks --region ap-south-1 --stack-name ghar-chalo \
+  --query 'Stacks[0].Outputs[?OutputKey==`UpdatesTopic`].OutputValue | [0]' --output text)
+aws sns subscribe --region ap-south-1 --topic-arn "$topic" --protocol email \
+  --notification-endpoint rider@example.com \
+  --attributes '{"FilterPolicy":"{\"request_id\":[\"example-ride-id\"]}"}'
+```
+
+The recipient must confirm the SNS email. After a delay, addition or cancellation changes an existing rider's cab, membership, route, fare or departure, the API publishes an update for that rider after saving the plan. Delivery is best effort. Check `GET /plan` for the latest assignments. Use the unsubscribe link in the email to stop alerts.
