@@ -1,5 +1,17 @@
 Transform: AWS::Serverless-2016-10-31
 Resources:
+  Hosting:
+    Type: AWS::Amplify::App
+    Properties:
+      Name: !Ref AWS::StackName
+      Platform: WEB
+  Production:
+    Type: AWS::Amplify::Branch
+    Properties:
+      AppId: !GetAtt Hosting.AppId
+      BranchName: main
+      Stage: PRODUCTION
+      EnableAutoBuild: false
   Requests:
     Type: AWS::DynamoDB::Table
     Properties:
@@ -65,3 +77,7 @@ Resources:
 Outputs:
   ApiUrl:
     Value: !Sub 'https://${ServerlessRestApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/Prod'
+  HostingId:
+    Value: !GetAtt Hosting.AppId
+  SiteUrl:
+    Value: !Sub 'https://main.${Hosting.DefaultDomain}'

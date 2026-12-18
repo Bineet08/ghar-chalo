@@ -1,0 +1,60 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7fb;color:#232143;font:16px/1.45 system-ui,sans-serif}
+.wrap{width:min(1060px,92%);margin:auto}
+header{background:white;border-bottom:1px solid #e2e2ed}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header .bar{padding:16px 0}
+strong{font-size:22px;letter-spacing:-1px}
+.logo{background:#ffcb44;padding:2px 7px;border-radius:10px}
+nav{background:#f3f2fb;border-radius:12px;padding:4px}
+button,input,select{font:inherit;border-radius:9px;padding:11px 14px;min-width:0}
+button{border:none;background:#5042bb;color:white;font-weight:650;cursor:pointer;font-size:15px}
+button:hover{filter:brightness(.94)}
+button:disabled{opacity:.52;cursor:default}
+nav button,.plain{background:transparent;color:#574da1;font-size:14px;padding:9px 13px}
+nav [aria-pressed=true]{background:white;box-shadow:0 1px 4px #25215822}
+.hero{display:flex;align-items:center;justify-content:space-between;margin:26px 0 20px;border-radius:22px;background:#e8e6ff;padding:24px 4%;gap:10px}
+.hero img{width:41%}
+small{color:#5348a2;letter-spacing:1.6px;font-weight:750;font-size:12px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,4vw,45px);letter-spacing:-1.8px;margin:5px 0;line-height:1.15}
+h2{letter-spacing:-.6px;font-size:22px}
+p{color:#605e76;font-size:14px;margin-top:5px}
+.hero p{font-size:16px}
+.grid,#cards{display:grid;grid-template-columns:1.45fr 1fr;gap:20px;align-items:start;padding-bottom:36px}
+[hidden]{display:none!important}
+section,dialog{background:white;border:1px solid #e4e3ef;border-radius:18px;padding:25px;box-shadow:0 4px 15px #21185206;min-width:0;overflow-wrap:anywhere}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:21px}
+label{font-size:14px;font-weight:600;min-width:0}
+input,select{display:block;margin-top:6px;border:1px solid #cccbdb;width:100%;height:46px;background:white;color:#272442;font-weight:400;font-size:16px}
+.check{display:flex;align-items:center;gap:9px;padding-top:22px}
+.check input{width:18px;height:18px;accent-color:#5042bb;margin:0}
+.check:has(:disabled){color:#77758c}
+.wide{grid-column:1/-1;width:100%}
+#mine{margin:18px 0}
+#count,#rules{border-radius:24px;background:#eeecff;color:#5042bb;padding:4px 10px;font-size:14px}
+#rules.ok{color:#136647;background:#dcf6e9}
+#total{margin-bottom:12px}
+#status:not(:empty){margin:14px 0;padding:12px;background:#eeecff;border-radius:10px;color:#37307a}
+#status.error,#warning{color:#aa203d;background:#fff0ed}
+#cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,395px),1fr));margin-top:16px}
+.person{padding:14px 0;border-top:1px solid #e8e7f0}
+.person button{margin-top:9px;background:#eeecff}
+.moved{background:#fff1bd;padding:12px;border-radius:8px}
+.moved p:last-child{color:#814300;font-weight:700}
+.fare{font-size:18px;margin:16px 0;color:#5144a9;font-weight:700}
+dialog{width:min(420px,94%);color:inherit}
+dialog::backdrop{background:#19153666}
+@media(max-width:740px){
+.grid{grid-template-columns:1fr}
+.hero{padding:20px;position:relative}
+.hero img{position:absolute;right:12px;top:6px;width:24%}
+.hero h1{margin-top:14px}
+.hero p{font-size:14px}
+section{padding:18px}
+form{gap:14px 10px}
+input,select{padding:9px 7px}
+strong{font-size:18px}
+nav button{font-size:13px;padding:8px}
+}
+@media(max-width:470px){#ride{grid-template-columns:1fr}.check{padding:3px}.hero img{display:none}}

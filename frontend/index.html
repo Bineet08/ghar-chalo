@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghar Chalo · Campus cab sharing</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<strong><span class="logo">↗</span> Ghar Chalo</strong>
+<nav><button id="home" aria-pressed="true">Requests</button><button id="view">Cab plan</button></nav>
+</div></header>
+<main class="wrap">
+<div class="hero">
+<div><small>WINTER BREAK &nbsp; / &nbsp; VARANASI</small>
+<h1>Share a cab home.</h1><p>Find students heading your way and split the fare.</p></div>
+<img src="ride.svg" alt="">
+</div>
+<p id="status" role="status"></p>
+<div id="entry" class="grid">
+<section>
+<h2>Request a ride</h2>
+<p>Public demo · Use a nickname and sample travel details.</p>
+<form id="ride">
+<label>Name<input name="name" placeholder="Your nickname" required maxlength="60" pattern=".*\S.*"></label>
+<label>Gender<select name="gender" required><option value="">Select gender</option><option value="F">Female</option><option value="M">Male</option><option value="O">Other</option></select></label>
+<label>Pickup<select name="pickup"><option value="gate_a">Gate A</option><option value="gate_b">Gate B</option><option value="gate_c">Gate C</option></select></label>
+<label>Destination<select name="destination"><option value="station_bsb">Varanasi Cantt</option><option value="station_banaras">Banaras Station</option><option value="airport">Babatpur Airport</option></select></label>
+<label>Earliest departure<input name="earliest" type="time" required value="03:30"></label>
+<label>Latest departure<input name="latest" type="time" required value="04:15"></label>
+<label>Bags<input name="luggage" type="number" min="0" max="4" required value="1"></label>
+<label class="check"><input name="women_only" type="checkbox" disabled> Women-only cab</label>
+<button class="wide">+ Add request</button>
+</form>
+</section>
+<section class="side"><h2>My requests <span id="count"></span></h2>
+<div id="mine"></div>
+<p id="total"></p>
+<button id="solve" class="wide" disabled>Solve cab plan →</button>
+</section>
+</div>
+<div id="plan" hidden>
+<div class="bar"><h2>Cab plan</h2><span id="rules"></span></div>
+<div id="cards"></div>
+</div>
+<dialog id="modal">
+<h2>My train is delayed</h2><p id="who"></p>
+<form id="delay"><label class="wide">Delay in minutes<input type="number" name="minutes" required min="1" value="60"></label>
+<button class="plain" type="button" id="close">Cancel</button><button>Update plan</button></form>
+<p role="alert" id="warning"></p>
+</dialog>
+</main>
+</body></html>
