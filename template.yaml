@@ -1,5 +1,23 @@
 Transform: AWS::Serverless-2016-10-31
 Resources:
+  Requests:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: id, AttributeType: S}
+      KeySchema:
+        - {AttributeName: id, KeyType: HASH}
+  Plans:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: event_id, AttributeType: S}
+        - {AttributeName: version, AttributeType: N}
+      KeySchema:
+        - {AttributeName: event_id, KeyType: HASH}
+        - {AttributeName: version, KeyType: RANGE}
   RideApi:
     Type: AWS::Serverless::Function
     Metadata:
@@ -9,6 +27,19 @@ Resources:
       CodeUri: .
       Handler: backend.api.handler
       Timeout: 30
+      Environment:
+        Variables:
+          REQUESTS_TABLE: !Ref Requests
+          PLANS_TABLE: !Ref Plans
+          EVENT_ID: winter-2026
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:Scan, dynamodb:PutItem, dynamodb:DeleteItem]
+              Resource: !GetAtt Requests.Arn
+            - Effect: Allow
+              Action: [dynamodb:GetItem, dynamodb:Query, dynamodb:PutItem]
+              Resource: !GetAtt Plans.Arn
       Events:
         Create:
           Type: Api
@@ -31,3 +62,6 @@ Resources:
         Preflight:
           Type: Api
           Properties: {Path: '/{proxy+}', Method: options}
+Outputs:
+  ApiUrl:
+    Value: !Sub 'https://${ServerlessRestApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/Prod'

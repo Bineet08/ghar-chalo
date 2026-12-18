@@ -14,8 +14,8 @@ ROW = dict(id="s1", name="Asha", gender="F", women_only=True, pickup="gate_a",
 
 @pytest.fixture(autouse=True)
 def reset_handler(monkeypatch):
-    monkeypatch.setattr(api, "requests", {})
-    monkeypatch.setattr(api, "plan", None)
+    monkeypatch.setattr(api, "local", api.State())
+    monkeypatch.setattr(api, "_store", lambda: None)
 
 
 def call(method, path, status, data=None):

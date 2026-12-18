@@ -1,7 +1,10 @@
-"""Local SAM API. A single warm Lambda holds the current session."""
+"""SAM API with transactional storage on AWS."""
 import base64
 import json
+import os
 import re
+
+from .storage import Conflict, DynamoStore, State
 
 from solver import resolve, solve
 from solver.config import MIN_WINDOW_OVERLAP
@@ -16,8 +19,15 @@ PLACES = {"travel_times": {
 HEADERS = {"Content-Type": "application/json", "Access-Control-Allow-Origin": "*",
            "Access-Control-Allow-Headers": "Content-Type",
            "Access-Control-Allow-Methods": "GET,POST,DELETE,OPTIONS"}
-requests = {}
-plan = None
+local = State()
+
+
+def _store():
+    if os.getenv("AWS_SAM_LOCAL") == "true":
+        return None
+    import boto3
+    return DynamoStore(boto3.client("dynamodb"), os.environ["REQUESTS_TABLE"],
+                       os.environ["PLANS_TABLE"], os.environ["EVENT_ID"])
 
 
 def _body(event):
@@ -36,12 +46,12 @@ def _body(event):
 
 
 def _id(value):
-    if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9_.~-]+", value) or value in (".", ".."):
+    if not isinstance(value, str) or len(value) > 2048 or not re.fullmatch(r"[A-Za-z0-9_.~-]+", value) or value in (".", ".."):
         raise ValueError("Expected a nonempty URL-safe request id")
     return value
 
 
-def _validate(row):
+def _validate(row, requests):
     fields = {"id", "name", "gender", "pickup", "destination", "earliest",
               "latest", "luggage", "women_only"}
     if fields != row.keys():
@@ -50,6 +60,8 @@ def _validate(row):
         raise ValueError("Duplicate request id")
     if not isinstance(row["name"], str) or not row["name"].strip():
         raise ValueError("Name must be a nonempty string")
+    if len(row["name"].encode()) > 390000:
+        raise ValueError("Name exceeds storage limit")
     if row["pickup"] not in PICKUPS or row["destination"] not in DESTINATIONS:
         raise ValueError("Unknown pickup or destination")
     if row["gender"] not in ("F", "M", "O") or type(row["women_only"]) is not bool:
@@ -63,18 +75,17 @@ def _validate(row):
         raise ValueError(f"Expected integer minutes 0-1439 at least {MIN_WINDOW_OVERLAP} apart")
 
 
-def _dispatch(event):
-    global plan
+def _dispatch(event, state):
+    requests, plan = state.requests, state.plan
     method = event["httpMethod"]
-    if method == "OPTIONS":
-        return 200, {}
     route = method, event["resource"]
     data = _body(event)
     rows = list(requests.values())
     if route == ("POST", "/requests"):
-        _validate(data)
+        _validate(data, requests)
         if plan is not None:
-            plan = resolve(plan, rows, dict(type="add", request=data), PLACES)
+            state.plan = plan = resolve(plan, rows, dict(type="add", request=data), PLACES)
+        state.changed_id = data["id"]
         requests[data["id"]] = data
         return 201, data
     if route == ("POST", "/delay"):
@@ -85,10 +96,11 @@ def _dispatch(event):
             raise ValueError("Expected a positive integer delay under one day")
         if key not in requests or plan is None:
             return 404, {"error": "Request or plan not found"}
+        state.changed_id = key
         row = requests[key]
         if row["latest"] + minutes >= 1440:
             raise ValueError("Delay crosses midnight")
-        plan = resolve(plan, rows, dict(type="delay", **data), PLACES)
+        state.plan = plan = resolve(plan, rows, dict(type="delay", **data), PLACES)
         row["earliest"] += minutes
         row["latest"] += minutes
         return 200, plan
@@ -98,7 +110,7 @@ def _dispatch(event):
         return 200, rows
     if route == ("POST", "/solve"):
         version = plan["version"] + 1 if plan else 1
-        plan = solve(rows, PLACES) | {"version": version}
+        state.plan = plan = solve(rows, PLACES) | {"version": version}
         return 200, plan
     if route == ("GET", "/plan") and plan:
         return 200, plan
@@ -106,15 +118,35 @@ def _dispatch(event):
         key = _id(event["pathParameters"]["id"])
         if key in requests:
             initial = plan or solve(rows, PLACES)
-            plan = resolve(initial, rows, dict(type="cancel", request_id=key), PLACES)
+            state.plan = plan = resolve(initial, rows, dict(type="cancel", request_id=key), PLACES)
+            state.changed_id = key
             del requests[key]
             return 200, plan
     return 404, {"error": "Resource not found"}
 
 
+def _run(event):
+    if event["httpMethod"] == "OPTIONS":
+        return 200, {}
+    store = _store()
+    if store is None:
+        return _dispatch(event, local)
+    for _ in range(3):
+        try:
+            state = store.load()
+            previous = state.plan
+            status, result = _dispatch(event, state)
+            if status < 300 and event["httpMethod"] != "GET":
+                store.save(state, state.changed_id, state.plan is not previous)
+            return status, result
+        except Conflict:
+            continue
+    return 409, {"error": "Concurrent change, retry the request"}
+
+
 def handler(event, context):
     try:
-        status, result = _dispatch(event)
+        status, result = _run(event)
     except ValueError as exc:
         status, result = 400, {"error": str(exc)}
     return {"statusCode": status, "headers": HEADERS, "body": json.dumps(result)}
