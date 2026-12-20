@@ -30,7 +30,7 @@ flowchart LR
 - [Lambda handler](backend/api.py) validates input and supplies the travel-time matrix. [Storage](backend/storage.py) writes request changes and new plans atomically. Requests use `id`. Plans use `event_id` and `version`, with version zero reserved for concurrency control.
 - [Solver](solver/planner.py) groups riders by destination and checks pickup permutations. [Replanning](solver/replan.py) tries to keep the current cab, then tries another cab, one swap or a new cab. The [independent checker](solver/checker.py) audits returned plans.
 - [Solver settings](solver/config.py) limit each cab to four riders and six bags. Riders need at least 10 minutes of shared availability and at most 20 minutes of detour each. Women-only requests require an all-female group.
-- [Sample data](data/places.json) contains 20 example requests. Solver tests adapt them to the request schema. The app starts without importing them.
+- [Sample data](data/places.json) contains 20 example requests. Solver tests adapt them to the request schema. Select **Load sample** to add missing IDs from [the 20 frontend samples](frontend/seed_requests.json) and solve all active requests. Repeating this preserves existing requests, including delays.
 
 ## Local setup
 
@@ -76,7 +76,7 @@ Keep SAM running. The deployment script normally substitutes the API URL. For lo
 
 ```sh
 site=$(mktemp -d)
-cp frontend/index.html frontend/style.css frontend/ride.svg "$site/"
+cp frontend/index.html frontend/style.css frontend/ride.svg frontend/seed_requests.json "$site/"
 sed 's|API_URL|http://127.0.0.1:3000|' frontend/app.js > "$site/app.js"
 python3.12 -m http.server 8080 --bind 127.0.0.1 --directory "$site"
 ```
@@ -107,7 +107,7 @@ Enter `ghar-chalo` for the stack and `ap-south-1` for the region. Review the cha
 python frontend/deploy.py
 ```
 
-The script reads the CloudFormation outputs, inserts `ApiUrl` into the packaged JavaScript and uploads four static assets to Amplify's `main` branch. Wait for `Amplify SUCCEED` and open the printed `SiteUrl`. Run this command again after frontend changes or an API URL change. Git pushes do not trigger publishing.
+The script reads the CloudFormation outputs, inserts `ApiUrl` into the packaged JavaScript and uploads five static assets to Amplify's `main` branch. Wait for `Amplify SUCCEED` and open the printed `SiteUrl`. Run this command again after frontend changes or an API URL change. Git pushes do not trigger publishing.
 
 ### 3. Verify the deployment
 

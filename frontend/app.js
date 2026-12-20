@@ -118,6 +118,35 @@ function render(plan) {
   window.scrollTo(0,0)
 }
 
+async function loadSample() {
+  const response = await fetch('seed_requests.json')
+  if (!response.ok) throw Error('Could not load the sample file.')
+  const sample = await response.json()
+  const existing = new Set((await request('/requests')).map(row => row.id))
+  let added = 0
+  // Each write can change the shared plan, so submit one at a time.
+  for (const row of sample) {
+    if (existing.has(row.id)) continue
+    el('status').textContent = 'Adding '+row.name+'…'
+    try {
+      await request('/requests', row)
+    } catch (err) {
+      // Another browser may have added this ID since our initial GET.
+      if (err.message === 'Duplicate request id') continue
+      throw err
+    }
+    existing.add(row.id)
+    mine.add(row.id)
+    localStorage.setItem('rideIds', JSON.stringify([...mine]))
+    added++
+  }
+  el('status').textContent = 'Solving cab plan…'
+  await refresh()
+  render(await request('/solve', {}))
+  return 'Sample loaded · '+added+' added · '+(sample.length-added)+' already present'
+}
+
+el('sample').onclick = () => run(loadSample)
 fields.gender.onchange = () => {
   fields.women_only.disabled = fields.gender.value !== 'F'
   if (fields.women_only.disabled) fields.women_only.checked = false

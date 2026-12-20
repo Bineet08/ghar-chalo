@@ -1,0 +1,222 @@
+[
+  {
+    "id": "s01",
+    "name": "Aarav Sharma",
+    "gender": "O",
+    "pickup": "gate_a",
+    "destination": "station_bsb",
+    "earliest": 210,
+    "latest": 255,
+    "luggage": 1,
+    "women_only": false
+  },
+  {
+    "id": "s02",
+    "name": "Rohan Verma",
+    "gender": "O",
+    "pickup": "gate_b",
+    "destination": "station_bsb",
+    "earliest": 215,
+    "latest": 260,
+    "luggage": 2,
+    "women_only": false
+  },
+  {
+    "id": "s03",
+    "name": "Kabir Singh",
+    "gender": "O",
+    "pickup": "gate_c",
+    "destination": "station_bsb",
+    "earliest": 220,
+    "latest": 265,
+    "luggage": 1,
+    "women_only": false
+  },
+  {
+    "id": "s04",
+    "name": "Vikram Patel",
+    "gender": "O",
+    "pickup": "gate_a",
+    "destination": "station_bsb",
+    "earliest": 210,
+    "latest": 250,
+    "luggage": 1,
+    "women_only": false
+  },
+  {
+    "id": "s05",
+    "name": "Dev Mishra",
+    "gender": "O",
+    "pickup": "gate_a",
+    "destination": "station_bsb",
+    "earliest": 285,
+    "latest": 330,
+    "luggage": 2,
+    "women_only": false
+  },
+  {
+    "id": "s06",
+    "name": "Ishaan Tiwari",
+    "gender": "O",
+    "pickup": "gate_b",
+    "destination": "station_bsb",
+    "earliest": 290,
+    "latest": 335,
+    "luggage": 1,
+    "women_only": false
+  },
+  {
+    "id": "s07",
+    "name": "Arjun Yadav",
+    "gender": "O",
+    "pickup": "gate_c",
+    "destination": "station_bsb",
+    "earliest": 295,
+    "latest": 340,
+    "luggage": 1,
+    "women_only": false
+  },
+  {
+    "id": "s08",
+    "name": "Ananya Gupta",
+    "gender": "F",
+    "pickup": "gate_b",
+    "destination": "station_bsb",
+    "earliest": 225,
+    "latest": 270,
+    "luggage": 2,
+    "women_only": true
+  },
+  {
+    "id": "s09",
+    "name": "Priya Nair",
+    "gender": "F",
+    "pickup": "gate_a",
+    "destination": "station_bsb",
+    "earliest": 220,
+    "latest": 265,
+    "luggage": 1,
+    "women_only": true
+  },
+  {
+    "id": "s10",
+    "name": "Meera Joshi",
+    "gender": "F",
+    "pickup": "gate_b",
+    "destination": "station_bsb",
+    "earliest": 230,
+    "latest": 275,
+    "luggage": 2,
+    "women_only": true
+  },
+  {
+    "id": "s11",
+    "name": "Sneha Kulkarni",
+    "gender": "F",
+    "pickup": "gate_a",
+    "destination": "station_bsb",
+    "earliest": 225,
+    "latest": 260,
+    "luggage": 1,
+    "women_only": true
+  },
+  {
+    "id": "s12",
+    "name": "Aditya Rao",
+    "gender": "O",
+    "pickup": "gate_a",
+    "destination": "station_banaras",
+    "earliest": 360,
+    "latest": 405,
+    "luggage": 2,
+    "women_only": false
+  },
+  {
+    "id": "s13",
+    "name": "Siddharth Roy",
+    "gender": "O",
+    "pickup": "gate_b",
+    "destination": "station_banaras",
+    "earliest": 370,
+    "latest": 410,
+    "luggage": 2,
+    "women_only": false
+  },
+  {
+    "id": "s14",
+    "name": "Manish Kumar",
+    "gender": "O",
+    "pickup": "gate_c",
+    "destination": "station_banaras",
+    "earliest": 375,
+    "latest": 420,
+    "luggage": 2,
+    "women_only": false
+  },
+  {
+    "id": "s15",
+    "name": "Pranav Mehta",
+    "gender": "O",
+    "pickup": "gate_a",
+    "destination": "station_banaras",
+    "earliest": 375,
+    "latest": 425,
+    "luggage": 2,
+    "women_only": false
+  },
+  {
+    "id": "s16",
+    "name": "Nikhil Jain",
+    "gender": "O",
+    "pickup": "gate_b",
+    "destination": "station_banaras",
+    "earliest": 385,
+    "latest": 435,
+    "luggage": 1,
+    "women_only": false
+  },
+  {
+    "id": "s17",
+    "name": "Riya Bansal",
+    "gender": "F",
+    "pickup": "gate_a",
+    "destination": "airport",
+    "earliest": 450,
+    "latest": 495,
+    "luggage": 2,
+    "women_only": true
+  },
+  {
+    "id": "s18",
+    "name": "Kavya Iyer",
+    "gender": "F",
+    "pickup": "gate_c",
+    "destination": "airport",
+    "earliest": 460,
+    "latest": 505,
+    "luggage": 2,
+    "women_only": true
+  },
+  {
+    "id": "s19",
+    "name": "Harsh Agarwal",
+    "gender": "O",
+    "pickup": "gate_b",
+    "destination": "airport",
+    "earliest": 455,
+    "latest": 500,
+    "luggage": 3,
+    "women_only": false
+  },
+  {
+    "id": "s20",
+    "name": "Varun Desai",
+    "gender": "O",
+    "pickup": "gate_a",
+    "destination": "airport",
+    "earliest": 465,
+    "latest": 510,
+    "luggage": 2,
+    "women_only": false
+  }
+]

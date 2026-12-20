@@ -15,7 +15,7 @@ branch = dict(appId=outputs["HostingId"], branchName="main")
 root = Path(__file__).parent
 bundle = io.BytesIO()
 with zipfile.ZipFile(bundle, "w", zipfile.ZIP_DEFLATED) as archive:
-    for name in ("index.html", "style.css", "ride.svg", "app.js"):
+    for name in ("index.html", "style.css", "ride.svg", "app.js", "seed_requests.json"):
         content = (root / name).read_text()
         archive.writestr(name, content.replace("API_URL", outputs["ApiUrl"]))
 deployment = client.create_deployment(**branch)
